@@ -61,7 +61,7 @@ standalone clock, which renders the two faces the wrong way round.
 Share Tech Mono is licensed under the **SIL Open Font License 1.1**, which
 permits redistribution and embedding, including inside a binary.
 
-`OFL.txt` is **not yet present in this directory and must be added verbatim**
-from the upstream release before this font ships in a public artefact. The
-licence text is not reproduced here from memory: a licence paraphrased is a
-licence broken, and the OFL requires the notice to travel with the font.
+[`OFL.txt`](OFL.txt) is the licence as published with the family in
+google/fonts (`ofl/sharetechmono/OFL.txt`), copied verbatim. It carries the
+copyright notice and the Reserved Font Name "Share", and travels with the
+font. The iPhone app embeds the upstream release file unmodified.
