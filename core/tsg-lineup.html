@@ -264,7 +264,7 @@ const AUDIO_LEVELS = {
 const TIMING = {
     STEREO_CYCLE_SEC: 3.0,      // Stereo ident cycle
     STEREO_LEFT_ON_SEC: 2.75,   // LEFT channel on duration (one 250 ms gap)
-    STEREO_GAP_SEC: 0.25,       // GLITS interruption length (EBU Tech 3304)
+    STEREO_GAP_SEC: 0.25,       // Stereo ident interruption length
     SYNC_CYCLE_SEC: 4.0,        // Sync pattern cycle
     PIP_DURATION_SEC: 0.04,     // 40ms pip
     FLASH_DURATION_SEC: 0.04    // 40ms flash
@@ -1157,9 +1157,10 @@ function startStereoIdent() {
     }, 'Stereo ident start');
 }
 function updateStereoIdent() {
-    // GLITS-style channel identification (EBU Tech 3304): the LEFT leg is
-    // interrupted by a single 250 ms gap per cycle, the RIGHT leg by two gaps,
-    // so either channel can be identified on its own by counting interruptions.
+    // Stereo ident, neither GLITS (a four-second cycle) nor the EBU Tech 3304
+    // ident (the left leg alone): the LEFT leg is interrupted by a single
+    // 250 ms gap per cycle, the RIGHT leg by two gaps, so either channel can
+    // be identified on its own by counting interruptions.
     // The gaps interleave, so at least one leg always carries tone.
     let cs = getCentralSeconds();
     let t = cs % TIMING.STEREO_CYCLE_SEC;
@@ -1446,8 +1447,8 @@ function meterPosition(db) {
 }
 
 // The peak each channel carries right now, taken from the same law that
-// commands the WebAudio gains — GLITS gaps and the pip window — so the
-// meter indicates what the oscillators emit, exactly as the SDI meter
+// commands the WebAudio gains (the stereo ident's gaps and the pip window),
+// so the meter indicates what the oscillators emit, exactly as the SDI meter
 // measures the peaks of its generated sample block. Nothing is simulated.
 function exactAudioPeaks(state) {
     const cs = getCentralSeconds();
