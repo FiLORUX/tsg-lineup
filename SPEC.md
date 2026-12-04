@@ -76,7 +76,8 @@ linear luminance.
 to the standard footroom/headroom-bearing code values (10-bit: 64 and 940).
 
 **Full range.** The coded range in which black and white map to the extremes of
-the coding word (8-bit: 0 and 255). Used for the sRGB preview only.
+the coding word (8-bit: 0 and 255). No output of this specification uses it: the
+preview carries narrow-range codes in an sRGB frame (§5.3).
 
 **Co-sited (left-sited) chroma.** In 4:2:2, the horizontal position at which the
 single chroma pair for luma samples `(2n, 2n+1)` is located at the position of
@@ -131,8 +132,14 @@ Y_code = round(16  + 219·Y′)     → black 16,  white 235
 C_code = round(128 + 224·C)      → neutral 128, range [16, 240]
 ```
 
-clamped to **[1, 254]**. The preview is a legibility aid, not a reference; 8-bit
-banding on gradients is inherent to this path and is accepted.
+clamped to the 8-bit word, **[0, 255]**, as every renderer's `enc8` does; no
+pattern value reaches either end (SUB is 4, SUP 254). The preview is an sRGB frame
+carrying these narrow-range codes. Its range is neither set nor reported to the
+sink, so the BT.814 −2 %/+2 % pair and the range patches read as designed only
+where the display path treats the frame as limited range; on a display that
+treats it as full range, 0 % shows above display black. The preview is a
+legibility aid, not a reference; 8-bit banding on gradients is inherent to this
+path and is accepted.
 
 ### 5.4 Chroma siting (normative)
 
@@ -221,7 +228,7 @@ renderer. Geometry is resolution-independent; levels are signal fractions (§4).
   // One entry per target. Each output is a faithful encode of the same master.
   "outputs": [
     { "id": "sdi-hd",  "encode": { "matrix": "BT709", "range": "narrow", "bits": 10, "sub": "4:2:2-cosited", "container": "v210" } },
-    { "id": "preview", "encode": { "space": "sRGB",    "range": "full",   "bits": 8 } },
+    { "id": "preview", "encode": { "space": "sRGB",    "range": "narrow", "bits": 8 } },
     { "id": "sdi-hdr", "encode": { "system": "BT2100-PQ", "transform": "BT2408-sdr-in-hdr", "refWhiteNits": 203, "range": "narrow", "bits": 10 } }
   ]
 }
