@@ -214,7 +214,7 @@ renderer. Geometry is resolution-independent; levels are signal fractions (§4).
     "bars": {
       "ebu75": [                                   // R′G′B′ fractions; white 100 %, colours 75 %
         [1.00,1.00,1.00],[0.75,0.75,0.00],[0.00,0.75,0.75],[0.00,0.75,0.00],
-        [0.75,0.00,0.75],[0.75,0.00,0.00],[0.00,0.00,0.75]
+        [0.75,0.00,0.75],[0.75,0.00,0.00],[0.00,0.00,0.75],[0.00,0.00,0.00]
       ]
     },
     "strip": {
@@ -236,6 +236,16 @@ renderer. Geometry is resolution-independent; levels are signal fractions (§4).
 
 Fill kinds are `solid`, `gradient`, `bars` and `strip`. Text labels are an
 overlay concern, not a fill, and are outside the conformance scope (§10).
+
+**Strip geometry (05/12/2026).** The `bars` fill tiles its list in equal
+widths, so `ebu75` draws the eight bars of ITU-R BT.471-1 Fig. 1(b), W Y C G M
+R B BK, each an eighth of the width; until 05/12/2026 the list stopped at blue
+and drew seven. The `strip` fill gives its left `STRIP_WEDGE_FRAC = 0.75` to the
+wedge and the rest to the cluster, each divided equally, so on the eight-bar
+grid each wedge step is one bar wide and each cluster patch a third of a bar,
+and the −2 %|+2 % PLUGE edge falls on the blue|black bar edge at 7/8 (the split
+was 0.46 until 05/12/2026). This alignment is a design rule of this pattern,
+not a requirement of BT.471, BT.814 or any other standard.
 
 ## 8. Renderer conformance requirements (normative)
 
