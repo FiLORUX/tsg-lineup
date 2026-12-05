@@ -364,7 +364,7 @@ function safeAudioCall(fn, context = 'Audio operation') {
 // Gradient dimensions (calculated in drawFrame)
 let gradH, gradY;
 
-// EBU Colour Bars (75% amplitude, 100% saturation) - Rec.709
+// EBU 100/0/75/0 colour bars, Rec.709: eight equal bars ending in black (ITU-R BT.471-1 Fig. 1(b))
 const ebuColors709 = [
     '#EBEBEB', // White (235,235,235)
     '#B4B410', // Yellow (180,180,16)
@@ -372,7 +372,7 @@ const ebuColors709 = [
     '#10B410', // Green (16,180,16)
     '#B410B4', // Magenta (180,16,180)
     '#B41010', // Red (180,16,16)
-    '#1010B4'  // Blue (16,16,180)
+    '#1010B4', '#101010' // Blue (16,16,180), Black (16,16,16)
 ];
 
 const redRec709 = '#B41010';  // Broadcast-safe röd
@@ -1725,8 +1725,8 @@ function drawLevelsStrip(ctx, x, y, w, h) {
     const labelH = h - patchH;
     const fontPx = Math.max(9, Math.round(labelH * 0.62));
 
-    // Legal greyscale wedge on the left, PLUGE/range cluster on the right.
-    const wedgeW = Math.round(w * 0.46);
+    // Wedge left, cluster right, on the bar grid: one bar per step, a third of a bar per patch (STRIP_WEDGE_FRAC).
+    const wedgeW = w * 0.75;
     const clusterX = x + wedgeW;
     const clusterW = w - wedgeW;
 
