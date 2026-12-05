@@ -21,8 +21,8 @@
  * ═══════════════════════════════════════════════════════════════════════════════
  */
 
-/** Fraction of a levels strip given to the greyscale wedge (rest is the PLUGE/range cluster). */
-export const STRIP_WEDGE_FRAC = 0.46;
+/** Fraction of a levels strip given to the greyscale wedge (bars 1-6 of the eight; the PLUGE/range cluster, a third of a bar per patch, fills bars 7-8). */
+export const STRIP_WEDGE_FRAC = 0.75;
 
 /**
  * Quantise a signal fraction to an 8-bit limited-range preview code
